@@ -1,31 +1,38 @@
 import { useState } from "react";
 
 function App() {
-  const [counter, setCount] = useState(0);
-  
-  
 
-  // define a reusable function
+  const [notes, setNotes] = useState([
+    {
+      "title": "This is my first note",
+      "contents": "This is the content of the note"
+    },
+    {
+      "title": "This is my second note",
+      "contents": "This is the content of the note"
+    },
+    {
+      "title": "This is my third note",
+      "contents": "This is the content of the note"
+    }
+  ])
 
-  const changeCounter = (type_of_change = "+", value) => {
-    if (type_of_change == "+") {
-      setCount(counter + value)
-    }
-    else {
-      setCount(counter - value)
-    }
-  }
   return (
-    <>
-      <p className="text-red-400">Notes</p>
-      <p>counter {counter}</p>
-      <button className="border py-2 px-2" onClick={
-        () => changeCounter("+", 1)}
-      >increase + </button>
-      <button className="border py-2 px-2" onClick={
-        () => changeCounter("-", 1)}
-      >decrease - </button>
-    </>
+
+    <div className="container flex h-screen items-center justify-center">
+      <div className="flex flex-col  gap-2">
+        {
+          notes.map((note, index) => (
+            <div key={index} className="rounded-md  ">
+              <p>{index + 1}.{note.title}</p>
+              <div>{note.contents}</div>
+            </div>
+          ))
+
+        }
+
+      </div>
+    </div>
   )
 }
 
